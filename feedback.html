@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - CA SOLVER</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .star {
+            font-size: 50px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+
+        .feedback-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rating-label {
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CA SOLVER</h1>
+            <p class="tagline">Your Feedback Matters!</p>
+        </header>
+
+        <main class="form-content">
+            <div class="form-box">
+                <h2>⭐ Rate Your Experience</h2>
+                <p class="instruction">Help us improve by sharing your experience with CA SOLVER</p>
+
+                <form id="feedbackForm" class="feedback-form">
+                    <!-- Star Rating -->
+                    <div class="form-group">
+                        <label>How would you rate CA SOLVER?</label>
+                        <div class="star-rating" id="starRating">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <div class="rating-label" id="ratingLabel">Click to rate</div>
+                        <input type="hidden" id="ratingValue" name="rating" required>
+                    </div>
+
+                    <!-- Name -->
+                    <div class="form-group">
+                        <label for="feedbackName">Your Name <span class="required">*</span></label>
+                        <input type="text" id="feedbackName" name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <!-- Section -->
+                    <div class="form-group">
+                        <label for="feedbackSection">Section <span class="required">*</span></label>
+                        <input type="text" id="feedbackSection" name="section" placeholder="e.g., A, B, C" required>
+                    </div>
+
+                    <!-- Feedback Text -->
+                    <div class="form-group">
+                        <label for="feedbackText">Your Feedback <span class="required">*</span></label>
+                        <textarea id="feedbackText" name="feedback" rows="6" placeholder="Share your experience, suggestions, or any issues you faced..." required></textarea>
+                    </div>
+
+                    <!-- Experience Questions -->
+                    <div class="form-group">
+                        <label>How was the PPT quality?</label>
+                        <select id="pptQuality" name="pptQuality" required>
+                            <option value="">Select...</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Very Good">Very Good</option>
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How was the speech quality?</label>
+                        <select id="speechQuality" name="speechQuality" required>
+                            <option value="">Select...</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Very Good">Very Good</option>
+                            <option value="Good">Good</option>
+                            <option value="Average">Average</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Would you recommend CA SOLVER to others?</label>
+                        <select id="recommend" name="recommend" required>
+                            <option value="">Select...</option>
+                            <option value="Definitely Yes">Definitely Yes</option>
+                            <option value="Yes">Yes</option>
+                            <option value="Maybe">Maybe</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="goBack()">Back</button>
+                        <button type="submit" class="btn-primary">Submit Feedback</button>
+                    </div>
+                </form>
+
+                <div id="successMessage" style="display: none; text-align: center; margin-top: 20px;">
+                    <div class="success-box">
+                        <h3>✅ Thank You!</h3>
+                        <p>Your feedback has been submitted successfully.</p>
+                        <button class="btn-primary" onclick="window.location.href='index.html'">Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© CA SOLVER | Made by Kanav Bansal, Student at LPU</p>
+        </footer>
+    </div>
+
+    <script>
+        let selectedRating = 0;
+        const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+
+        // Star rating functionality
+        const stars = document.querySelectorAll('.star');
+        const ratingLabel = document.getElementById('ratingLabel');
+        const ratingValue = document.getElementById('ratingValue');
+
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.getAttribute('data-rating'));
+                ratingValue.value = selectedRating;
+                updateStars(selectedRating);
+                ratingLabel.textContent = ratingLabels[selectedRating];
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                updateStars(rating);
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', function() {
+            updateStars(selectedRating);
+        });
+
+        function updateStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Form submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (selectedRating === 0) {
+                alert('Please select a rating!');
+                return;
+            }
+
+            // Collect feedback data
+            const feedbackData = {
+                timestamp: new Date().toISOString(),
+                rating: selectedRating,
+                name: document.getElementById('feedbackName').value,
+                section: document.getElementById('feedbackSection').value,
+                feedback: document.getElementById('feedbackText').value,
+                pptQuality: document.getElementById('pptQuality').value,
+                speechQuality: document.getElementById('speechQuality').value,
+                recommend: document.getElementById('recommend').value
+            };
+
+            // Save to localStorage
+            let feedbacks = JSON.parse(localStorage.getItem('casolverFeedbacks') || '[]');
+            feedbacks.push(feedbackData);
+            localStorage.setItem('casolverFeedbacks', JSON.stringify(feedbacks));
+
+            // Update analytics
+            updateAnalytics('feedback_submitted');
+
+            // Show success message
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        });
+
+        function updateAnalytics(action) {
+            let analytics = JSON.parse(localStorage.getItem('casolverAnalytics') || '{}');
+            
+            if (!analytics.feedbacks) {
+                analytics.feedbacks = 0;
+            }
+            
+            analytics.feedbacks++;
+            analytics.lastFeedback = new Date().toISOString();
+            
+            localStorage.setItem('casolverAnalytics', JSON.stringify(analytics));
+        }
+
+        function goBack() {
+            window.location.href = 'results.html';
+        }
+    </script>
+</body>
+</html>

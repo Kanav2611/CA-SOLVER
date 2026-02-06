@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWOT Questionnaire - CA SOLVER</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CA SOLVER</h1>
+            <p class="tagline">Career-Focused SWOT Questionnaire</p>
+        </header>
+
+        <main class="form-content">
+            <div class="progress-bar">
+                <div class="step completed">1. Details</div>
+                <div class="step active">2. SWOT</div>
+                <div class="step">3. Results</div>
+            </div>
+
+            <div class="form-box">
+                <h2>Answer the Following Questions</h2>
+                <p class="instruction">Provide detailed, honest answers for an accurate SWOT analysis. Examples are provided below each question to guide you.</p>
+
+                <form id="swotForm">
+                    <!-- Question 1 -->
+                    <div class="form-group">
+                        <label for="q1">1. What is your academic program and field of study? <span class="required">*</span></label>
+                        <input type="text" id="q1" name="q1" placeholder="Your answer" required>
+                        <p class="example">Example: B.Tech CSE, B.Tech CSE AI & ML</p>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="form-group">
+                        <label for="q2">2. What career role are you aiming for after graduation? <span class="required">*</span></label>
+                        <input type="text" id="q2" name="q2" placeholder="Your answer" required>
+                        <p class="example">Example: Software Engineer, AI Engineer</p>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="form-group">
+                        <label for="q3">3. What technical skills or programming languages have you learned so far? <span class="required">*</span></label>
+                        <textarea id="q3" name="q3" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: Python, Java, C, HTML, DBMS</p>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="form-group">
+                        <label for="q4">4. What professional or personal qualities are your strengths? <span class="required">*</span></label>
+                        <textarea id="q4" name="q4" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: teamwork, communication, leadership, logical thinking</p>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="form-group">
+                        <label for="q5">5. Which skills or areas do you need to improve? <span class="required">*</span></label>
+                        <textarea id="q5" name="q5" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: coding depth, communication skills, confidence, time management</p>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="form-group">
+                        <label for="q6">6. What challenges do you face in academics or skill development? <span class="required">*</span></label>
+                        <textarea id="q6" name="q6" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: managing all subjects, lack of coding practice, college schedule</p>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="form-group">
+                        <label for="q7">7. What opportunities can help your career growth? <span class="required">*</span></label>
+                        <textarea id="q7" name="q7" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: internships, certifications, online courses</p>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="form-group">
+                        <label for="q8">8. How do you learn and practice your skills? <span class="required">*</span></label>
+                        <textarea id="q8" name="q8" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: online courses, coding platforms, self-practice, projects</p>
+                    </div>
+
+                    <!-- Question 9 -->
+                    <div class="form-group">
+                        <label for="q9">9. What external threats can affect your career? <span class="required">*</span></label>
+                        <textarea id="q9" name="q9" rows="3" placeholder="Your answer" required></textarea>
+                        <p class="example">Example: high competition, fast-changing technology, lack of guidance</p>
+                    </div>
+
+                    <!-- Question 10 -->
+                    <div class="form-group">
+                        <label for="q10">10. How will you use your strengths and opportunities to overcome weaknesses and threats? <span class="required">*</span></label>
+                        <textarea id="q10" name="q10" rows="4" placeholder="Your answer" required></textarea>
+                        <p class="example">Explain your strategy and action plan.</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="goBack()">Back</button>
+                        <button type="submit" class="btn-primary">Submit & Generate</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p>© CA SOLVER | Made by Kanav Bansal, Student at LPU</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if student details exist
+        window.onload = function() {
+            const studentDetails = localStorage.getItem('studentDetails');
+            if (!studentDetails) {
+                alert('Please complete student details first.');
+                window.location.href = 'student-details.html';
+                return;
+            }
+
+            // Load existing SWOT data if any
+            const savedData = localStorage.getItem('swotAnswers');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                for (let i = 1; i <= 10; i++) {
+                    const field = document.getElementById('q' + i);
+                    if (field && data['q' + i]) {
+                        field.value = data['q' + i];
+                    }
+                }
+            }
+        };
+
+        // Handle form submission
+        document.getElementById('swotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get all answers
+            const swotAnswers = {};
+            for (let i = 1; i <= 10; i++) {
+                const answer = document.getElementById('q' + i).value.trim();
+                if (!answer) {
+                    alert('Please answer all questions.');
+                    return;
+                }
+                swotAnswers['q' + i] = answer;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('swotAnswers', JSON.stringify(swotAnswers));
+
+            // Navigate to results page
+            window.location.href = 'results.html';
+        });
+
+        // Back button function
+        function goBack() {
+            if (confirm('Going back may require re-entering details. Continue?')) {
+                window.location.href = 'student-details.html';
+            }
+        }
+    </script>
+</body>
+</html>

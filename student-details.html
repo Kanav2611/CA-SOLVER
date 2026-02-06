@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - CA SOLVER</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CA SOLVER</h1>
+            <p class="tagline">Student Details</p>
+        </header>
+
+        <main class="form-content">
+            <div class="progress-bar">
+                <div class="step active">1. Details</div>
+                <div class="step">2. SWOT</div>
+                <div class="step">3. Results</div>
+            </div>
+
+            <div class="form-box">
+                <h2>Enter Your Details</h2>
+                <p class="instruction">Please provide your academic information accurately.</p>
+
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name <span class="required">*</span></label>
+                        <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regNumber">Registration Number <span class="required">*</span></label>
+                        <input type="text" id="regNumber" name="regNumber" placeholder="e.g., 12345678" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number <span class="required">*</span></label>
+                        <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g., A01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="section">Section <span class="required">*</span></label>
+                        <input type="text" id="section" name="section" placeholder="e.g., A, B, C" required>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="goBack()">Back</button>
+                        <button type="submit" class="btn-primary">Next</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer>
+            <p>© CA SOLVER | Made by Kanav Bansal, Student at LPU</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if coming from home page
+        window.onload = function() {
+            // Load existing data if any
+            const savedData = localStorage.getItem('studentDetails');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                document.getElementById('studentName').value = data.studentName || '';
+                document.getElementById('regNumber').value = data.regNumber || '';
+                document.getElementById('rollNumber').value = data.rollNumber || '';
+                document.getElementById('section').value = data.section || '';
+            }
+        };
+
+        // Handle form submission
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const studentData = {
+                studentName: document.getElementById('studentName').value.trim(),
+                regNumber: document.getElementById('regNumber').value.trim(),
+                rollNumber: document.getElementById('rollNumber').value.trim(),
+                section: document.getElementById('section').value.trim()
+            };
+
+            // Validate all fields are filled
+            if (!studentData.studentName || !studentData.regNumber || 
+                !studentData.rollNumber || !studentData.section) {
+                alert('Please fill all required fields.');
+                return;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('studentDetails', JSON.stringify(studentData));
+
+            // Navigate to SWOT questionnaire
+            window.location.href = 'swot-questionnaire.html';
+        });
+
+        // Back button function
+        function goBack() {
+            if (confirm('Going back will take you to the home page. Continue?')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

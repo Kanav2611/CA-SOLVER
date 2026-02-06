@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA SOLVER - Smart Career Assignment Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CA SOLVER</h1>
+            <p class="tagline">A Smart Career Assignment Assistant</p>
+        </header>
+
+        <main class="home-content">
+            <div class="info-box">
+                <h2>Welcome to CA SOLVER</h2>
+                <p>CA SOLVER is designed to help you complete your <strong>Communication Skills Continuous Assessment (CA)</strong> using a structured SWOT Analysis approach.</p>
+                
+                <div class="how-it-works">
+                    <h3>How CA SOLVER Helps You:</h3>
+                    <ul>
+                        <li>📝 Collects your academic and career details systematically</li>
+                        <li>💡 Guides you through a comprehensive career-focused SWOT questionnaire</li>
+                        <li>🔍 Analyzes your responses logically and structures them professionally</li>
+                        <li>📊 Generates a complete PowerPoint presentation automatically</li>
+                        <li>🎤 Provides you with a ready-to-speak presentation speech</li>
+                        <li>⚡ Everything happens instantly - no external tools needed</li>
+                    </ul>
+                </div>
+
+                <button class="btn-primary" onclick="startCA()">Start My CA</button>
+            </div>
+
+            <!-- About Section -->
+            <div class="dashboard-section">
+                <h3>📖 About the Website</h3>
+                <p>CA SOLVER is an automated platform that helps students prepare their Communication Skills Continuous Assessment by generating professional SWOT Analysis presentations. Simply enter your details, answer career-focused questions, and download your complete presentation instantly.</p>
+            </div>
+
+            <!-- Motive Section -->
+            <div class="dashboard-section">
+                <h3>🎯 Our Motive</h3>
+                <p>The motive of this website is to simplify CA preparation, improve communication skills, and support structured self-analysis. We aim to help students focus on understanding their career path rather than worrying about presentation formatting.</p>
+            </div>
+
+            <!-- Created By Section -->
+            <div class="dashboard-section created-by">
+                <h3>👨‍🎓 Created By</h3>
+                <p><strong>Kanav Bansal</strong><br>Student at Lovely Professional University (LPU)</p>
+            </div>
+
+            <!-- Disclaimer Section -->
+            <div class="disclaimer-box">
+                <h3>⚠️ Disclaimer</h3>
+                <p>This platform is for academic assistance. Students should understand and review the content before presenting it. The generated content is based on your responses and should be used as a foundation for your presentation.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>© CA SOLVER | Made by Kanav Bansal, Student at LPU</p>
+        </footer>
+    </div>
+
+    <script>
+        // Track website visit
+        window.addEventListener('load', function() {
+            let analytics = JSON.parse(localStorage.getItem('casolverAnalytics') || '{}');
+            
+            if (!analytics.visits) analytics.visits = 0;
+            analytics.visits++;
+            analytics.lastVisit = new Date().toISOString();
+            
+            localStorage.setItem('casolverAnalytics', JSON.stringify(analytics));
+        });
+
+        // Function to start the CA process
+        function startCA() {
+            // Clear any previous data
+            if (confirm('Starting a new CA will clear any previous data. Continue?')) {
+                localStorage.removeItem('studentDetails');
+                localStorage.removeItem('swotAnswers');
+                window.location.href = 'student-details.html';
+            }
+        }
+    </script>
+</body>
+</html>

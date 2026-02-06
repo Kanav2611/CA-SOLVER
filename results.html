@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - CA SOLVER</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PptxGenJS Library for PowerPoint Generation -->
+    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CA SOLVER</h1>
+            <p class="tagline">Your CA Is Ready!</p>
+        </header>
+
+        <main class="results-content">
+            <div class="progress-bar">
+                <div class="step completed">1. Details</div>
+                <div class="step completed">2. SWOT</div>
+                <div class="step active">3. Results</div>
+            </div>
+
+            <!-- Confirmation Message -->
+            <div class="success-box">
+                <h2>✅ Success!</h2>
+                <p>Your SWOT Analysis has been generated successfully.</p>
+            </div>
+
+            <!-- Download PPT Section -->
+            <div class="section-box">
+                <h2>📊 Download Your Presentation</h2>
+                <p class="instruction">Your PowerPoint presentation is ready. Click the button below to download it instantly.</p>
+                
+                <div class="download-section">
+                    <button class="btn-primary btn-large" onclick="generatePPT()">
+                        <span class="icon">📥</span> Download PPT
+                    </button>
+                    <p class="download-note">The presentation includes 8-10 slides covering your complete SWOT analysis.</p>
+                </div>
+            </div>
+
+            <!-- Presentation Speech -->
+            <div class="section-box">
+                <h2>🎤 Your Presentation Speech</h2>
+                <p class="instruction">Use this speech during your classroom presentation. Practice it multiple times before presenting.</p>
+                
+                <div class="speech-box" id="speechBox"></div>
+                
+                <div class="button-group">
+                    <button class="btn-secondary" onclick="copySpeech()">📋 Copy Speech</button>
+                    <button class="btn-primary" onclick="downloadSpeech()">📥 Download Speech</button>
+                </div>
+                <p class="copy-status" id="speechCopyStatus"></p>
+            </div>
+
+            <!-- Important Notes -->
+            <div class="warning-box">
+                <h2>📌 Important Notes</h2>
+                <ul>
+                    <li><strong>Review your presentation</strong> - Open the downloaded PPT and review all slides carefully</li>
+                    <li><strong>Understand the content</strong> - Make sure you understand every point before presenting</li>
+                    <li><strong>Personalize if needed</strong> - Feel free to adjust the content to match your speaking style</li>
+                    <li><strong>Practice your speech</strong> - Rehearse multiple times for confident delivery</li>
+                    <li><strong>Prepare for questions</strong> - Be ready to explain any aspect of your SWOT analysis</li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="startNew()">Start New CA</button>
+                <button class="btn-primary" onclick="window.location.href='feedback.html'">⭐ Give Feedback</button>
+                <button class="btn-primary" onclick="window.print()">🖨️ Print Speech</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>© CA SOLVER | Made by Kanav Bansal, Student at LPU</p>
+        </footer>
+    </div>
+
+    <script src="results.js"></script>
+    <script>
+        // Track page visit
+        window.addEventListener('load', function() {
+            updateAnalytics('completion');
+        });
+
+        function updateAnalytics(action) {
+            let analytics = JSON.parse(localStorage.getItem('casolverAnalytics') || '{}');
+            
+            if (!analytics.visits) analytics.visits = 0;
+            if (!analytics.completions) analytics.completions = 0;
+            if (!analytics.pptGenerated) analytics.pptGenerated = 0;
+            
+            if (action === 'completion') {
+                analytics.completions++;
+            } else if (action === 'ppt_generated') {
+                analytics.pptGenerated++;
+            }
+            
+            analytics.lastActivity = new Date().toISOString();
+            
+            localStorage.setItem('casolverAnalytics', JSON.stringify(analytics));
+        }
+
+        // Override the generatePPT function to track analytics
+        const originalGeneratePPT = window.generatePPT;
+        window.generatePPT = function() {
+            updateAnalytics('ppt_generated');
+            originalGeneratePPT();
+        };
+    </script>
+</body>
+</html>
